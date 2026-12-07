@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>시약 구매 일괄 검색</title>
+<link rel="stylesheet" href="app.css?v=1.0.0">
+</head>
+<body>
+<header><h1>시약 구매 일괄 검색</h1><span class="ver">화면 v1.0.0<span id="extVer"></span></span></header>
+
+<main>
+  <div id="extNotice" class="ext-notice hidden"></div>
+  <nav class="tabs">
+    <button data-tab="text" class="on" type="button">CAS · 이름</button>
+    <button data-tab="struct" type="button">구조 검색</button>
+    <button data-tab="diag" type="button">사이트 진단</button>
+  </nav>
+
+  <section id="tab-text" class="panel">
+    <div class="row">
+      <input type="text" id="q" placeholder="CAS 번호 또는 시약명 (예: 108-88-3, Toluene)" autofocus>
+      <button class="primary" id="btnSearch" type="button">검색</button>
+    </div>
+    <div class="vendor-pick"><span class="sub">검색할 업체</span><div class="vp-list"></div></div>
+  </section>
+
+  <section id="tab-struct" class="panel hidden">
+    <div id="molEditor"></div>
+    <div class="row">
+      <label><input type="radio" name="smode" value="exact" checked> 정확히 일치</label>
+      <label><input type="radio" name="smode" value="sub"> 이 구조를 포함</label>
+      <label><input type="radio" name="smode" value="sim"> 비슷한 구조</label>
+      <button class="primary" id="btnStruct" type="button">구조로 찾기</button>
+      <button class="ghost" id="btnClear" type="button">지우기</button>
+    </div>
+    <div class="vendor-pick"><span class="sub">검색할 업체</span><div class="vp-list"></div></div>
+    <div class="row">
+      <input type="text" id="smiles" placeholder="SMILES (구조를 그리면 자동으로 채워져요. 직접 입력·붙여넣기도 돼요)">
+    </div>
+    <div id="cands" class="cands"></div>
+  </section>
+
+  <section id="tab-diag" class="panel hidden">
+    <p style="margin-top:0">각 업체를 어떤 방식으로 읽었고 결과가 몇 건 나왔는지 보여줘요.
+      <b>결과 복사</b>를 눌러 Claude에게 붙여넣어 주시면 업체별로 읽는 방식을 맞춰 드려요.
+      (마지막 검색 결과로 만들어져요. 아래에서 바로 검색해도 돼요.)</p>
+    <div class="row">
+      <input type="text" id="dq" value="108-88-3">
+      <button class="primary" id="btnDiag" type="button">이 검색어로 진단</button>
+      <button class="ghost" id="btnCopy" type="button">결과 복사</button>
+    </div>
+    <div id="diagOut"></div>
+    <textarea id="diagText" class="hidden" readonly></textarea>
+  </section>
+
+  <div id="tabNotice" class="tab-notice hidden"></div>
+  <section id="results" class="box hidden">
+    <div id="compound"></div>
+    <div id="breakNotice" class="break-notice hidden"></div>
+    <div class="row small res-tools">
+      <div class="seg" id="viewSeg">
+        <button type="button" data-v="compare" class="on">비교표</button>
+        <button type="button" data-v="vendor">업체별</button>
+      </div>
+      <span class="sep"></span>
+      <label><input type="checkbox" id="showUnit"> g(mL)당 단가 보기</label>
+      <label><input type="checkbox" id="onlyPrice"> 가격 있는 것만</label>
+      <span class="sep"></span>
+      <span class="sub">정렬</span>
+      <select id="sortKey">
+        <option value="unit">단가 낮은 순</option>
+        <option value="priceKrw">가격 낮은 순</option>
+        <option value="qty">용량 작은 순</option>
+        <option value="name">제품명</option>
+      </select>
+      <button class="ghost small-btn" id="btnExpandAll" type="button">모두 펼치기</button>
+      <button class="ghost small-btn" id="btnCollapseAll" type="button">모두 접기</button>
+      <span id="count" class="sub"></span>
+    </div>
+    <div id="statusLine" class="status-line"></div>
+    <div class="dot-legend"><span><i class="d-ok"></i>결과 있음</span><span><i class="d-load"></i>검색 중</span><span><i class="d-none"></i>검색결과 없음</span><span><i class="d-empty"></i>사이트는 열렸지만 제품을 못 읽음</span><span><i class="d-err"></i>접속 실패·차단</span><span><i class="d-link"></i>링크만</span><span>· 버튼을 누르면 그 사이트 검색 결과가 열려요</span></div>
+    <div id="noneLine" class="none-line hidden"></div>
+    <div id="compare"></div>
+    <div id="groups"></div>
+  </section>
+</main>
+
+<script src="vendors.js?v=1.0.0"></script>
+<script src="parsers.js?v=1.0.0"></script>
+<script src="mol-editor.js?v=1.0.0"></script>
+<script src="app.js?v=1.0.0"></script>
+</body>
+</html>
