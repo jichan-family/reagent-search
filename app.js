@@ -1,6 +1,6 @@
 /* 시약 구매 일괄 검색 — 검색 화면 (GitHub Pages). 업체 사이트 읽기는 크롬 확장(읽기 도우미)이 맡음 */
 (function () {
-  const PAGE_VER = '1.0.0';   // 화면 버전 (index.html의 ?v= 와 같이 올리기)
+  const PAGE_VER = '1.0.1';   // 화면 버전 (index.html의 ?v= 와 같이 올리기)
   const $ = s => document.querySelector(s);
   const CAS_RE = /^\d{2,7}-\d{2}-\d$/;
   const PUG = 'https://pubchem.ncbi.nlm.nih.gov/rest/pug';
@@ -39,7 +39,7 @@
    * 이 화면은 GitHub Pages에 있어서 업체 사이트를 직접 읽을 수 없어요.
    * 각 PC에 설치한 '읽기 도우미' 확장이 대신 열어 읽고 결과(HTML)를 돌려줍니다.
    */
-  const NEED_EXT = '1.0.0';          // 이 화면이 필요로 하는 확장 최소 버전
+  const NEED_EXT = '1.0.1';          // 이 화면이 필요로 하는 확장 최소 버전
   const EXT = { ok: false, version: '', waiters: {} };
   let reqSeq = 0;
   const verLt = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0); } return false; };
@@ -92,7 +92,7 @@
     openTabs.set(key, (v && v.name) || '업체');
     showTabNotice();
     try {
-      return await extCall({ type: 'render', url: url, q: q, useForm: !!useForm, clickText: (v && v.clickText) || '', waitMs: SET.renderWaitMs || 15000 }, 180000);
+      return await extCall({ type: 'render', url: url, q: q, useForm: !!useForm, clickText: (v && v.clickText) || '', waitMs: SET.renderWaitMs || 15000 }, 150000);
     } finally {
       openTabs.delete(key);
       showTabNotice();
